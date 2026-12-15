@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+[15.12.2026 14:38] анька: <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -7,169 +7,187 @@
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #eef2f5;
+            background-color: #f0f7f4;
             color: #333;
             line-height: 1.6;
-            padding: 20px;
+            padding: 15px;
+            margin: 0;
         }
         .container {
-            max-width: 800px;
+            max-width: 820px;
             margin: 0 auto;
             background: #fff;
-            padding: 30px;
+            padding: 25px;
             border-radius: 12px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
         }
         h1 {
             text-align: center;
-            color: #1e4e79;
-            border-bottom: 3px solid #3498db;
-            padding-bottom: 15px;
-            margin-bottom: 25px;
-            font-size: 24px;
+            color: #1b5e20;
+            border-bottom: 3px solid #43a047;
+            padding-bottom: 12px;
+            font-size: 22px;
+            margin-top: 0;
         }
         .question {
-            margin-bottom: 20px;
-            padding: 15px 20px;
-            background: #f8fafc;
-            border-left: 5px solid #3498db;
+            margin-bottom: 18px;
+            padding: 14px 18px;
+            background: #f8fbf9;
+            border-left: 5px solid #43a047;
             border-radius: 6px;
+            transition: background 0.3s, border-color 0.3s;
         }
         .question p {
             font-weight: 600;
-            margin-top: 0;
-            font-size: 16px;
-            color: #2c3e50;
+            margin: 0 0 8px 0;
+            color: #1e293b;
+            font-size: 15px;
         }
         label {
             display: block;
-            margin: 10px 0;
+            margin: 7px 0;
             cursor: pointer;
-            padding: 8px;
+            padding: 7px 8px;
             border-radius: 4px;
-            transition: background 0.2s;
+            font-size: 14px;
         }
-        label:hover {
-            background: #e2e8f0;
-        }
+        label:hover { background: #e8f5e9; }
         input[type="radio"] {
-            margin-right: 12px;
-            transform: scale(1.2);
+            margin-right: 10px;
+            transform: scale(1.1);
         }
         button {
             display: block;
             width: 100%;
-            padding: 16px;
-            background: #3498db;
-            color: white;
+            padding: 14px;
+            background: #2e7d32;
+            color: #fff;
             border: none;
             border-radius: 8px;
-            font-size: 18px;
+            font-size: 17px;
             font-weight: bold;
             cursor: pointer;
+            margin-top: 20px;
             transition: background 0.3s;
-            margin-top: 25px;
         }
-        button:hover {
-            background: #2980b9;
-        }
+        button:hover { background: #1b5e20; }
         #result {
-            margin-top: 25px;
-            font-size: 20px;
+            margin-top: 20px;
+            font-size: 18px;
             font-weight: bold;
             text-align: center;
-            padding: 20px;
+            padding: 16px;
             border-radius: 8px;
             display: none;
         }
-        .correct { color: #1e8449; background: #d4efdf; }
+        .correct { color: #1b5e20; background: #d7f5dd; }
         .incorrect { color: #922b21; background: #fadbd8; }
+
+        /* Подсветка отдельных вопросов */
+        .question.correct-q {
+            background-color: #eafaf1;
+            border-left-color: #27ae60;
+        }
+        .question.incorrect-q {
+            background-color: #fdedec;
+            border-left-color: #e74c3c;
+        }
+        .feedback {
+            margin-top: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 6px 8px;
+            border-radius: 4px;
+            display: none;
+        }
+        .feedback.show { display: block; }
+        .feedback.right { color: #1e8449; background: #d4efdf; }
+        .feedback.wrong { color: #c0392b; background: #fadbd8; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>§ 1. Социально-экономическая география мира</h1>
+    <h1>§ 1. Социально-экономическая география мира, предмет и задачи</h1>
     <form id="quizForm">
-        
-        <!-- Вопрос 1 -->
-        <div class="question">
-            <p>1. На какие три главных вопроса о любой территории или стране позволяет ответить социально-экономическая география мира (СЭГ)?</p>
+
+        <div class="question" id="q1-box">
+            <p>1. На какие три вопроса о территории или стране позволяет ответить социально-экономическая география мира?</p>
             <label><input type="radio" name="q1" value="a"> Климат, рельеф, полезные ископаемые</label>
             <label><input type="radio" name="q1" value="b"> Какие здесь расположены ресурсы, чем характеризуется население и как развивается хозяйство</label>
             <label><input type="radio" name="q1" value="c"> История открытий, политические границы и религия</label>
+            <div class="feedback" id="fb-q1"></div>
         </div>
 
-        <!-- Вопрос 2 -->
-        <div class="question">
+        <div class="question" id="q2-box">
             <p>2. Что является предметом изучения социально-экономической географии мира?</p>
             <label><input type="radio" name="q2" value="a"> Строение земной коры и рельеф дна океана</label>
             <label><input type="radio" name="q2" value="b"> Динамика политической карты мира, география населения, природные ресурсы и мировое хозяйство</label>
-            <label><input type="radio" name="q2" value="c"> Только политические конфликты и границы государств</label>
+            <label><input type="radio" name="q2" value="c"> Только политические конфликты и границы</label>
+            <div class="feedback" id="fb-q2"></div>
         </div>
 
-        <!-- Вопрос 3 -->
-        <div class="question">
-            <p>3. Кто из выдающихся русских ученых первым изложил комплексный взгляд на социально-экономическую географию мира, изучающую природу, население и хозяйство во взаимной связи?</p>
+        <div class="question" id="q3-box">
+            <p>3. Кто первым изложил комплексный взгляд на социально-экономическую географию мира, изучающую природу, население и хозяйство во взаимной связи?</p>
             <label><input type="radio" name="q3" value="a"> М. В. Ломоносов</label>
             <label><input type="radio" name="q3" value="b"> В. Н. Татищев</label>
             <label><input type="radio" name="q3" value="c"> Н. Н. Баранский</label>
+            <div class="feedback" id="fb-q3"></div>
         </div>
 
-        <!-- Вопрос 4 -->
-        <div class="question">
-            <p>4. Какой ученый сформулировал определение понятия «географическое разделение труда» и основы страноведения?</p>
+        <div class="question" id="q4-box">
+            <p>4. Кто сформулировал определение «географическое разделение труда» и основы страноведения?</p>
             <label><input type="radio" name="q4" value="a"> Ю. Г. Саушкин</label>
             <label><input type="radio" name="q4" value="b"> Н. Н. Баранский</label>
             <label><input type="radio" name="q4" value="c"> М. В. Ломоносов</label>
+            <div class="feedback" id="fb-q4"></div>
         </div>
 
-        <!-- Вопрос 5 -->
-        <div class="question">
+        <div class="question" id="q5-box">
             <p>5. Кто разработал принципы районирования и географического прогнозирования социально-экономического развития страны?</p>
             <label><input type="radio" name="q5" value="a"> В. Н. Татищев</label>
             <label><input type="radio" name="q5" value="b"> Ю. Г. Саушкин</label>
             <label><input type="radio" name="q5" value="c"> Н. Н. Баранский</label>
+            <div class="feedback" id="fb-q5"></div>
         </div>
 
-        <!-- Вопрос 6 -->
-        <div class="question">
-            <p>6. Какие три традиционных направления являются основными в структуре социально-экономической географии мира?</p>
+        <div class="question" id="q6-box">
+            <p>6. Какие три традиционных направления выделяют в структуре СЭГ мира?</p>
             <label><input type="radio" name="q6" value="a"> Физическая география, геоморфология, климатология</label>
             <label><input type="radio" name="q6" value="b"> Политическая география, география населения и география мирового хозяйства</label>
             <label><input type="radio" name="q6" value="c"> Картография, ГИС и геоэкология</label>
+            <div class="feedback" id="fb-q6"></div>
         </div>
 
-        <!-- Вопрос 7 -->
-        <div class="question">
-            <p>7. Какое из перечисленных направлений относится к НОВЫМ направлениям СЭГ мира (рис. 6)?</p>
+        <div class="question" id="q7-box">
+            <p>7. Какое направление относится к НОВЫМ направлениям СЭГ мира (рис. 6)?</p>
             <label><input type="radio" name="q7" value="a"> География сельского хозяйства</label>
             <label><input type="radio" name="q7" value="b"> География интернета и корпоративная география (география ТНК)</label>
             <label><input type="radio" name="q7" value="c"> География промышленности</label>
+            <div class="feedback" id="fb-q7"></div>
         </div>
 
-        <!-- Вопрос 8 -->
-        <div class="question">
-            <p>8. С какой наукой СЭГ мира связана особенно тесно при изучении природных условий размещения полезных ископаемых и сельского хозяйства?</p>
-            <label><input type="radio" name="q8" value="a"> С физической географией (климатологией, гидрологией, почвоведением и др.)</label>
+        <div class="question" id="q8-box">
+            <p>8. С каким направлением географии СЭГ мира связана особенно тесно при объяснении размещения полезных ископаемых и сельского хозяйства?</p>
+            <label><input type="radio" name="q8" value="a"> С физической географией (климатология, гидрология, почвоведение и др.)</label>
             <label><input type="radio" name="q8" value="b"> С астрономией</label>
             <label><input type="radio" name="q8" value="c"> С музыковедением</label>
+            <div class="feedback" id="fb-q8"></div>
         </div>
 
-        <!-- Вопрос 9 -->
-        <div class="question">
+        <div class="question" id="q9-box">
             <p>9. В каком году Республика Беларусь одной из первых на постсоветском пространстве разработала Национальную стратегию устойчивого развития (НСУР)?</p>
             <label><input type="radio" name="q9" value="a"> В 1997 г.</label>
             <label><input type="radio" name="q9" value="b"> В 2010 г.</label>
             <label><input type="radio" name="q9" value="c"> В 2025 г.</label>
+            <div class="feedback" id="fb-q9"></div>
         </div>
-
-        <!-- Вопрос 10 -->
-        <div class="question">
+[15.12.2026 14:38] анька: <div class="question" id="q10-box">
             <p>10. Какая черта становится отличительной особенностью деятельности современных экономико-географов?</p>
             <label><input type="radio" name="q10" value="a"> Только преподавание в школе</label>
             <label><input type="radio" name="q10" value="b"> Участие в планировании и разработке прогнозов/стратегий социально-экономического развития территорий</label>
             <label><input type="radio" name="q10" value="c"> Изучение только древних карт</label>
+            <div class="feedback" id="fb-q10"></div>
         </div>
 
         <button type="button" onclick="checkAnswers()">Проверить результаты</button>
@@ -177,42 +195,57 @@
 
     <div id="result"></div>
 </div>
+
 <script>
     function checkAnswers() {
-        // Правильные ответы по тексту параграфа
         const answers = {
-            q1: "b",  // ресурсы, население, хозяйство
-            q2: "b",  // динамика полит. карты, население, ресурсы, хозяйство
-            q3: "b",  // В. Н. Татищев
-            q4: "b",  // Н. Н. Баранский
-            q5: "b",  // Ю. Г. Саушкин
-            q6: "b",  // политическая, населения, мирового хозяйства
-            q7: "b",  // география интернета и ТНК
-            q8: "a",  // физическая география
-            q9: "a",  // 1997 г.
-            q10: "b"  // участие в планировании
+            q1: { correct: "b", text: "Ресурсы, население и хозяйство" },
+            q2: { correct: "b", text: "Динамика политической карты, население, ресурсы, хозяйство" },
+            q3: { correct: "b", text: "В. Н. Татищев" },
+            q4: { correct: "b", text: "Н. Н. Баранский" },
+            q5: { correct: "b", text: "Ю. Г. Саушкин" },
+            q6: { correct: "b", text: "Политическая география, география населения, география мирового хозяйства" },
+            q7: { correct: "b", text: "География интернета и корпоративная география (ТНК)" },
+            q8: { correct: "a", text: "С физической географией" },
+            q9: { correct: "a", text: "В 1997 г." },
+            q10: { correct: "b", text: "Участие в планировании и разработке прогнозов/стратегий" }
         };
 
         let score = 0;
-        let total = Object.keys(answers).length;
+        const total = Object.keys(answers).length;
         const form = document.getElementById('quizForm');
         const resultDiv = document.getElementById('result');
 
         for (let key in answers) {
-            const selected = form.querySelector('input[name="${key}"]:checked');
-            if (selected && selected.value === answers[key]) {
+            const box = document.getElementById(key + '-box');
+            const fb = document.getElementById('fb-' + key);
+            const selected = form.querySelector(input[name="${key}"]:checked);
+
+            box.classList.remove('correct-q', 'incorrect-q');
+            fb.classList.remove('show', 'right', 'wrong');
+            fb.innerHTML = '';
+
+            if (selected && selected.value === answers[key].correct) {
                 score++;
+                box.classList.add('correct-q');
+                fb.classList.add('show', 'right');
+                fb.innerHTML = '✅ Правильно!';
+            } else {
+                box.classList.add('incorrect-q');
+                fb.classList.add('show', 'wrong');
+                fb.innerHTML = selected
+                    ? ❌ Неправильно. Правильный ответ: <strong>${answers[key].text}</strong>
+                    : ❌ Ответ не выбран. Правильный ответ: <strong>${answers[key].text}</strong>;
             }
         }
 
         resultDiv.style.display = "block";
-        if (score === total) {
-            resultDiv.className = "correct";
-            resultDiv.innerHTML = "Отлично! Вы ответили правильно на все ${total} вопросов! 🎉";
-        } else {
-            resultDiv.className = "incorrect";
-            resultDiv.innerHTML = "Ваш результат: ${score} из ${total}. Перечитайте параграф и попробуйте снова!"
-        }
+        resultDiv.className = score === total ? "correct" : "incorrect";
+        resultDiv.innerHTML = score === total
+            ? 🎉 Отлично! Правильно на все ${total} вопросов!
+            : Ваш результат: ${score} из ${total}. Смотрите пояснения под вопросами.;
+
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
     }
 </script>
 

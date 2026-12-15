@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест: § 1. Социально-экономическая география мира</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        h1 {
+            text-align: center;
+            color: #1e4e79;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px 20px;
+            background: #f8fafc;
+            border-left: 5px solid #3498db;
+            border-radius: 6px;
+        }
+        .question p {
+            font-weight: 600;
+            margin-top: 0;
+            font-size: 16px;
+            color: #2c3e50;
+        }
+        label {
+            display: block;
+            margin: 10px 0;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        label:hover {
+            background: #e2e8f0;
+        }
+        input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 25px;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        #result {
+            margin-top: 25px;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+            display: none;
+        }
+        .correct { color: #1e8449; background: #d4efdf; }
+        .incorrect { color: #922b21; background: #fadbd8; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>§ 1. Социально-экономическая география мира</h1>
+    <form id="quizForm">
+        
+        <!-- Вопрос 1 -->
+        <div class="question">
+            <p>1. На какие три главных вопроса о любой территории или стране позволяет ответить социально-экономическая география мира (СЭГ)?</p>
+            <label><input type="radio" name="q1" value="a"> Климат, рельеф, полезные ископаемые</label>
+            <label><input type="radio" name="q1" value="b"> Какие здесь расположены ресурсы, чем характеризуется население и как развивается хозяйство</label>
+            <label><input type="radio" name="q1" value="c"> История открытий, политические границы и религия</label>
+        </div>
+
+        <!-- Вопрос 2 -->
+        <div class="question">
+            <p>2. Что является предметом изучения социально-экономической географии мира?</p>
+            <label><input type="radio" name="q2" value="a"> Строение земной коры и рельеф дна океана</label>
+            <label><input type="radio" name="q2" value="b"> Динамика политической карты мира, география населения, природные ресурсы и мировое хозяйство</label>
+            <label><input type="radio" name="q2" value="c"> Только политические конфликты и границы государств</label>
+        </div>
+
+        <!-- Вопрос 3 -->
+        <div class="question">
+            <p>3. Кто из выдающихся русских ученых первым изложил комплексный взгляд на социально-экономическую географию мира, изучающую природу, население и хозяйство во взаимной связи?</p>
+            <label><input type="radio" name="q3" value="a"> М. В. Ломоносов</label>
+            <label><input type="radio" name="q3" value="b"> В. Н. Татищев</label>
+            <label><input type="radio" name="q3" value="c"> Н. Н. Баранский</label>
+        </div>
+
+        <!-- Вопрос 4 -->
+        <div class="question">
+            <p>4. Какой ученый сформулировал определение понятия «географическое разделение труда» и основы страноведения?</p>
+            <label><input type="radio" name="q4" value="a"> Ю. Г. Саушкин</label>
+            <label><input type="radio" name="q4" value="b"> Н. Н. Баранский</label>
+            <label><input type="radio" name="q4" value="c"> М. В. Ломоносов</label>
+        </div>
+
+        <!-- Вопрос 5 -->
+        <div class="question">
+            <p>5. Кто разработал принципы районирования и географического прогнозирования социально-экономического развития страны?</p>
+            <label><input type="radio" name="q5" value="a"> В. Н. Татищев</label>
+            <label><input type="radio" name="q5" value="b"> Ю. Г. Саушкин</label>
+            <label><input type="radio" name="q5" value="c"> Н. Н. Баранский</label>
+        </div>
+
+        <!-- Вопрос 6 -->
+        <div class="question">
+            <p>6. Какие три традиционных направления являются основными в структуре социально-экономической географии мира?</p>
+            <label><input type="radio" name="q6" value="a"> Физическая география, геоморфология, климатология</label>
+            <label><input type="radio" name="q6" value="b"> Политическая география, география населения и география мирового хозяйства</label>
+            <label><input type="radio" name="q6" value="c"> Картография, ГИС и геоэкология</label>
+        </div>
+
+        <!-- Вопрос 7 -->
+        <div class="question">
+            <p>7. Какое из перечисленных направлений относится к НОВЫМ направлениям СЭГ мира (рис. 6)?</p>
+            <label><input type="radio" name="q7" value="a"> География сельского хозяйства</label>
+            <label><input type="radio" name="q7" value="b"> География интернета и корпоративная география (география ТНК)</label>
+            <label><input type="radio" name="q7" value="c"> География промышленности</label>
+        </div>
+
+        <!-- Вопрос 8 -->
+        <div class="question">
+            <p>8. С какой наукой СЭГ мира связана особенно тесно при изучении природных условий размещения полезных ископаемых и сельского хозяйства?</p>
+            <label><input type="radio" name="q8" value="a"> С физической географией (климатологией, гидрологией, почвоведением и др.)</label>
+            <label><input type="radio" name="q8" value="b"> С астрономией</label>
+            <label><input type="radio" name="q8" value="c"> С музыковедением</label>
+        </div>
+
+        <!-- Вопрос 9 -->
+        <div class="question">
+            <p>9. В каком году Республика Беларусь одной из первых на постсоветском пространстве разработала Национальную стратегию устойчивого развития (НСУР)?</p>
+            <label><input type="radio" name="q9" value="a"> В 1997 г.</label>
+            <label><input type="radio" name="q9" value="b"> В 2010 г.</label>
+            <label><input type="radio" name="q9" value="c"> В 2025 г.</label>
+        </div>
+
+        <!-- Вопрос 10 -->
+        <div class="question">
+            <p>10. Какая черта становится отличительной особенностью деятельности современных экономико-географов?</p>
+            <label><input type="radio" name="q10" value="a"> Только преподавание в школе</label>
+            <label><input type="radio" name="q10" value="b"> Участие в планировании и разработке прогнозов/стратегий социально-экономического развития территорий</label>
+            <label><input type="radio" name="q10" value="c"> Изучение только древних карт</label>
+        </div>
+
+        <button type="button" onclick="checkAnswers()">Проверить результаты</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+<script>
+    function checkAnswers() {
+        // Правильные ответы по тексту параграфа
+        const answers = {
+            q1: "b",  // ресурсы, население, хозяйство
+            q2: "b",  // динамика полит. карты, население, ресурсы, хозяйство
+            q3: "b",  // В. Н. Татищев
+            q4: "b",  // Н. Н. Баранский
+            q5: "b",  // Ю. Г. Саушкин
+            q6: "b",  // политическая, населения, мирового хозяйства
+            q7: "b",  // география интернета и ТНК
+            q8: "a",  // физическая география
+            q9: "a",  // 1997 г.
+            q10: "b"  // участие в планировании
+        };
+
+        let score = 0;
+        let total = Object.keys(answers).length;
+        const form = document.getElementById('quizForm');
+        const resultDiv = document.getElementById('result');
+
+        for (let key in answers) {
+            const selected = form.querySelector('input[name="${key}"]:checked');
+            if (selected && selected.value === answers[key]) {
+                score++;
+            }
+        }
+
+        resultDiv.style.display = "block";
+        if (score === total) {
+            resultDiv.className = "correct";
+            resultDiv.innerHTML = "Отлично! Вы ответили правильно на все ${total} вопросов! 🎉";
+        } else {
+            resultDiv.className = "incorrect";
+            resultDiv.innerHTML = "Ваш результат: ${score} из ${total}. Перечитайте параграф и попробуйте снова!"
+        }
+    }
+</script>
+
+</body>
+</html>
